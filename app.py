@@ -11,6 +11,9 @@ HTML = """
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ugbomatics AI Tutor</title>
+<link rel="icon" href="/logo.svg">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#c40000">
 <style>
 body{font-family:Arial;margin:0;background:#111;color:white}
 header{background:#c40000;padding:15px;text-align:center}
@@ -72,5 +75,12 @@ def ask():
         ]
     )
     return jsonify({"a": chat.choices[0].message.content})
+@app.route("/logo.svg")
+def logo():
+    svg = [STRIPPED 233 bytes]
+    return svg, 200, {"Content-Type": "image/svg+xml"}
 
+@app.route("/manifest.json")
+def manifest():
+    return jsonify({"name":"Ugbomatics AI Tutor","short_name":"Ugbomatics","start_url":"/","display":"standalone","background_color":"#111111","theme_color":"#c40000","icons":[{"src":"/logo.svg","sizes":"any","type":"image/svg+xml"}]})
 app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
