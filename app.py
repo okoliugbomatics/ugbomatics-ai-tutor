@@ -77,7 +77,10 @@ def ask():
     return jsonify({"a": chat.choices[0].message.content})
 @app.route("/logo.svg")
 def logo():
-    svg = [STRIPPED 233 bytes]
+ @app.route("/logo.svg")
+def logo():
+    svg = [STRIPPED 220 bytes]
+    return svg, 200, {"Content-Type": "image/svg+xml"}
     return svg, 200, {"Content-Type": "image/svg+xml"}
 
 @app.route("/manifest.json")
